@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Resume — Zoey Alston</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <style>
+    :root {
+      --cream: #f9f5ef;
+      --sand: #e8ddd0;
+      --warm: #c9a87c;
+      --dark: #2b2320;
+      --mid: #6b5a4e;
+    }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--dark); }
+    h1,h2,h3,h4,h5 { font-family: 'Cormorant Garamond', serif; }
+    .navbar { background: var(--dark) !important; }
+    .navbar-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--cream) !important; letter-spacing: 0.05em; }
+    .nav-link { color: var(--sand) !important; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .nav-link:hover { color: var(--warm) !important; }
+
+    .page-hero { background: var(--dark); padding: 5rem 0 3rem; }
+    .page-hero h1 { color: var(--cream); font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 300; }
+    .page-hero p { color: var(--sand); font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase; }
+
+    .resume-wrap { max-width: 820px; margin: 0 auto; }
+
+    .section-divider { border: none; border-top: 2px solid var(--sand); margin: 0 0 2rem; }
+    .section-label { font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--warm); margin-bottom: 0.25rem; display: block; }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 400; margin-bottom: 1.5rem; }
+
+    .resume-card { background: white; border: 1px solid var(--sand); border-radius: 2px; padding: 1.75rem 2rem; margin-bottom: 1rem; transition: box-shadow 0.2s; }
+    .resume-card:hover { box-shadow: 0 6px 24px rgba(43,35,32,0.08); }
+    .resume-card .org { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; margin-bottom: 0.1rem; }
+    .resume-card .role { font-size: 0.9rem; color: var(--warm); font-weight: 500; }
+    .resume-card .date-loc { font-size: 0.78rem; color: var(--mid); letter-spacing: 0.05em; }
+    .resume-card ul { margin-top: 0.75rem; margin-bottom: 0; padding-left: 1.2rem; }
+    .resume-card ul li { font-size: 0.88rem; color: #4a3e38; margin-bottom: 0.3rem; line-height: 1.55; }
+
+    .edu-card { background: white; border: 1px solid var(--sand); border-radius: 2px; padding: 1.5rem 2rem; }
+    .gpa-badge { background: var(--warm); color: white; font-size: 0.75rem; border-radius: 2px; padding: 0.2rem 0.6rem; letter-spacing: 0.06em; }
+
+    .skill-pill { background: var(--sand); color: var(--dark); border-radius: 2px; padding: 0.4rem 0.9rem; font-size: 0.8rem; display: inline-block; margin: 0.2rem; }
+    .skill-pill.highlight { background: var(--warm); color: white; }
+
+    footer { background: var(--dark); color: var(--sand); padding: 2.5rem 0 1.5rem; }
+    .social-link { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border: 1px solid rgba(201,168,124,0.4); border-radius: 50%; color: var(--warm); font-size: 0.95rem; transition: all 0.2s; text-decoration: none; }
+    .social-link:hover { background: var(--warm); color: var(--dark); border-color: var(--warm); }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Zoey Alston</a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto gap-lg-3">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="resume.html">Résumé</a></li>
+        <li class="nav-item"><a class="nav-link" href="expertise.html">Expertise</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="resume-wrap">
+      <p class="mb-2">Curriculum and Education</p>
+      <h1>Zoey Alston</h1>
+      <p class="mt-1 mb-0" style="color:var(--warm); font-size:0.9rem; letter-spacing:0.1em;">Pre Finance Student · Provo, Utah</p>
+    </div>
+  </div>
+</div>
+
+<div class="container py-5">
+  <div class="resume-wrap">
+
+    <!-- EDUCATION -->
+    <span class="section-label">Education</span>
+    <h2 class="section-title">Academic Background</h2>
+    <hr class="section-divider"/>
+
+    <div class="edu-card mb-3">
+      <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+        <div>
+          <div class="org">Brigham Young University — Marriott School of Business</div>
+          <div class="role mt-1">Bachelor of Finance in Pre-Business</div>
+          <div class="date-loc mt-1"><i class="bi bi-geo-alt me-1"></i>Provo, UT &nbsp;·&nbsp; <i class="bi bi-calendar3 me-1"></i>June 2025 – Present</div>
+        </div>
+        <span class="gpa-badge">GPA 3.98 / 4.00</span>
+      </div>
+    </div>
+
+    <div class="edu-card mb-5">
+      <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+        <div>
+          <div class="org">Riverton High School</div>
+          <div class="role mt-1">High School Diploma</div>
+          <div class="date-loc mt-1"><i class="bi bi-geo-alt me-1"></i>Riverton, UT &nbsp;·&nbsp; <i class="bi bi-calendar3 me-1"></i>August 2022 – June 2025</div>
+        </div>
+        <span class="gpa-badge">GPA 4.00 / 4.00</span>
+      </div>
+    </div>
+
+    <!-- EXPERIENCE -->
+    <span class="section-label">Experience</span>
+    <h2 class="section-title">Work History</h2>
+    <hr class="section-divider"/>
+
+    <div class="resume-card">
+      <div class="d-flex justify-content-between flex-wrap gap-2">
+        <div>
+          <div class="org">Marriott Business Career Center</div>
+          <div class="role">Company Event Coordinator</div>
+        </div>
+        <div class="text-end">
+          <div class="date-loc"><i class="bi bi-geo-alt me-1"></i>Provo, UT</div>
+          <div class="date-loc"><i class="bi bi-calendar3 me-1"></i>Jan 2026 – Present</div>
+        </div>
+      </div>
+      <ul>
+        <li>Strong interpersonal skills for working with recruiters, hiring managers, faculty, and students.</li>
+        <li>Professional written and verbal communication for coordinating logistics and promoting events.</li>
+        <li>Skilled in managing schedules, room reservations, catering, technology needs, and day-of operations.</li>
+        <li>Providing a polished, welcoming experience for employers visiting campus.</li>
+        <li>Supporting students with questions about events, opportunities, and employer expectations.</li>
+      </ul>
+    </div>
+
+    <div class="resume-card">
+      <div class="d-flex justify-content-between flex-wrap gap-2">
+        <div>
+          <div class="org">Journey Salon + Suites</div>
+          <div class="role">Assistant Stylist</div>
+        </div>
+        <div class="text-end">
+          <div class="date-loc"><i class="bi bi-geo-alt me-1"></i>American Fork, UT</div>
+          <div class="date-loc"><i class="bi bi-calendar3 me-1"></i>Sept 2025 – March 2026</div>
+        </div>
+      </div>
+      <ul>
+        <li>Provided personalized hair services including cutting, coloring, and styling for a diverse clientele.</li>
+        <li>Managed scheduling, client records, and sanitation procedures to ensure compliance with health and salon standards.</li>
+        <li>Built long-term client relationships through attentive service and active listening.</li>
+      </ul>
+    </div>
+
+    <div class="resume-card">
+      <div class="d-flex justify-content-between flex-wrap gap-2">
+        <div>
+          <div class="org">BYU Athletic Building</div>
+          <div class="role">Member Services Team Member</div>
+        </div>
+        <div class="text-end">
+          <div class="date-loc"><i class="bi bi-geo-alt me-1"></i>Provo, UT</div>
+          <div class="date-loc"><i class="bi bi-calendar3 me-1"></i>Aug 2025 – Jan 2026</div>
+        </div>
+      </div>
+      <ul>
+        <li>Answered phone calls, responded to emails, and managed member inquiries efficiently.</li>
+        <li>Processed payments, memberships, and retail transactions using point-of-sale systems.</li>
+        <li>Monitored access to the facility to ensure only authorized members enter.</li>
+        <li>Maintained cleanliness and organization of the front desk area.</li>
+      </ul>
+    </div>
+
+    <div class="resume-card mb-5">
+      <div class="d-flex justify-content-between flex-wrap gap-2">
+        <div>
+          <div class="org">Bohme</div>
+          <div class="role">Stockroom Lead</div>
+        </div>
+        <div class="text-end">
+          <div class="date-loc"><i class="bi bi-geo-alt me-1"></i>Riverton, UT</div>
+          <div class="date-loc"><i class="bi bi-calendar3 me-1"></i>Sept 2024 – Jun 2025</div>
+        </div>
+      </div>
+      <ul>
+        <li>Delivered exceptional customer service by assisting with product selection, returns, and transactions.</li>
+        <li>Operated POS system, coordinated shipment, and maintained accurate inventory.</li>
+        <li>Processed and placed inventory onto the floor.</li>
+        <li>Maintained cleanliness and organization of the sales floor, fitting rooms, and stockroom.</li>
+      </ul>
+    </div>
+
+    <!-- SKILLS -->
+    <span class="section-label">Skills</span>
+    <h2 class="section-title">Core Skills</h2>
+    <hr class="section-divider"/>
+
+    <div class="mb-3">
+      <p class="fw-semibold mb-2" style="font-size:0.85rem; color:var(--mid); text-transform:uppercase; letter-spacing:0.1em;">Professional</p>
+      <span class="skill-pill highlight">Event Coordination</span>
+      <span class="skill-pill highlight">Client Relations</span>
+      <span class="skill-pill highlight">Financial Analysis</span>
+      <span class="skill-pill">POS Systems</span>
+      <span class="skill-pill">Inventory Management</span>
+      <span class="skill-pill">Scheduling & Logistics</span>
+      <span class="skill-pill">Public Communication</span>
+    </div>
+    <div class="mb-3">
+      <p class="fw-semibold mb-2" style="font-size:0.85rem; color:var(--mid); text-transform:uppercase; letter-spacing:0.1em;">Technical</p>
+      <span class="skill-pill">Microsoft Office Suite</span>
+      <span class="skill-pill">Google Workspace</span>
+      <span class="skill-pill">Data Entry & Records</span>
+      <span class="skill-pill">HTML / CSS</span>
+    </div>
+    <div class="mb-5">
+      <p class="fw-semibold mb-2" style="font-size:0.85rem; color:var(--mid); text-transform:uppercase; letter-spacing:0.1em;">Personal</p>
+      <span class="skill-pill">Attention to Detail</span>
+      <span class="skill-pill">Team Leadership</span>
+      <span class="skill-pill">Problem Solving</span>
+      <span class="skill-pill">Adaptability</span>
+      <span class="skill-pill">Hair Design </span>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="container text-center">
+    <div class="d-flex gap-2 justify-content-center mb-3">
+      <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
+      <a href="#" class="social-link"><i class="bi bi-envelope"></i></a>
+      <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
+    </div>
+    <p class="small mb-0" style="opacity:0.4;">© 2025 Zoey Alston</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

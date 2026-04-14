@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workout Tracker — Zoey Alston</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root { --cream:#f9f5ef; --sand:#e8ddd0; --warm:#c9a87c; --dark:#2b2320; }
+body { font-family:'DM Sans',sans-serif; background:var(--cream); margin:0; color:var(--dark);} 
+h1,h2 { font-family:'Cormorant Garamond',serif; }
+header { background:var(--dark); padding:1rem 2rem; display:flex; justify-content:space-between; align-items:center; }
+header a { color:var(--sand); text-decoration:none; font-size:0.85rem; }
+.hero { background:linear-gradient(135deg,var(--dark),#4a3728); color:var(--cream); text-align:center; padding:3rem 1rem; }
+.hero span { color:var(--warm);} 
+.container { max-width:1100px; margin:auto; padding:2rem; }
+.card { background:white; padding:1.5rem; margin-bottom:1.5rem; border:1px solid var(--sand); border-radius:10px; box-shadow:0 10px 30px rgba(0,0,0,0.05); transition:0.2s; }
+.card:hover { transform:translateY(-4px);} 
+input,select { width:100%; padding:0.6rem; margin-bottom:1rem; border:1px solid var(--sand); border-radius:4px;} 
+button { background:var(--warm); border:none; padding:0.6rem 1.5rem; cursor:pointer; border-radius:4px; transition:0.2s;} 
+button:hover { background:#b8966a; }
+.exercise { display:flex; justify-content:space-between; padding:0.5rem 0; border-bottom:1px solid var(--sand);} 
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;} 
+.week { display:grid; grid-template-columns:repeat(7,1fr); gap:10px;} 
+.day { background:var(--sand); padding:12px; text-align:center; cursor:pointer; border-radius:6px; transition:0.2s; }
+.day.active { background:var(--warm); color:white; }
+.day:hover { transform:scale(1.05);} 
+.goal { font-size:0.85rem; color:#777; }
+@media(max-width:768px){ .grid {grid-template-columns:1fr;} .week{grid-template-columns:1fr 1fr;} }
+</style>
+</head>
+
+<body>
+<header>
+  <div>Workout Tracker</div>
+  <a href="index.html">← Back to Site</a>
+</header>
+
+<section class="hero">
+  <h1>Workout <span>Tracker</span></h1>
+  <p>Discipline • Structure • Progress</p>
+</section>
+
+<div class="container">
+
+<div class="grid">
+  <div class="card">
+    <h2>Add Exercise</h2>
+    <select id="daySelect"><option>Push</option><option>Pull</option><option>Legs</option></select>
+    <input id="name" placeholder="Exercise">
+    <input id="sets" placeholder="Sets">
+    <input id="reps" placeholder="Reps">
+    <button onclick="addExercise()">Add</button>
+  </div>
+
+  <div class="card">
+    <h2>Calories & Weight</h2>
+    <input id="cal" placeholder="Calories">
+    <input id="weight" placeholder="Weight">
+    <button onclick="addStats()">Save</button>
+    <p class="goal">Set goals below</p>
+    <input id="goalWeight" placeholder="Goal Weight">
+  </div>
+</div>
+
+<div class="card">
+  <h2>Weekly Planner</h2>
+  <div class="week" id="week"></div>
+</div>
+
+<div class="card">
+  <h2>Today's Workout</h2>
+  <div id="list"></div>
+</div>
+
+<div class="card">
+  <h2>Progress Charts</h2>
+  <canvas id="chart"></canvas>
+</div>
+
+</div>
+
+<script>
+let exercises = JSON.parse(localStorage.getItem('exercises')) || [];
+let stats = JSON.parse(localStorage.getItem('stats')) || [];
+let selectedDay = null;
+
+function save(){
+  localStorage.setItem('exercises', JSON.stringify(exercises));
+  localStorage.setItem('stats', JSON.stringify(stats));
+}
+
+function addExercise(){
+  const ex = {
+    day: selectedDay || daySelect.value,
+    name:name.value,
+    sets:sets.value,
+    reps:reps.value
+  };
+  if(!ex.name) return;
+  exercises.push(ex);
+  save(); render();
+}
+
+function render(){
+  list.innerHTML='';
+  exercises.forEach((e,i)=>{
+    list.innerHTML += `<div class='exercise'>
+      <div><strong>${e.name}</strong> (${e.day})<br>${e.sets} x ${e.reps}</div>
+      <button onclick='removeEx(${i})'>X</button>
+    </div>`;
+  });
+}
+
+function removeEx(i){ exercises.splice(i,1); save(); render(); }
+
+function addStats(){
+  stats.push({
+    cal:Number(cal.value),
+    weight:Number(weight.value),
+    date:new Date().toLocaleDateString()
+  });
+  save(); drawChart();
+}
+
+let chart;
+function drawChart(){
+  const ctx = document.getElementById('chart');
+  if(chart) chart.destroy();
+  chart = new Chart(ctx, {
+    type:'line',
+    data:{
+      labels: stats.map(s=>s.date),
+      datasets:[
+        { label:'Calories', data: stats.map(s=>s.cal) },
+        { label:'Weight', data: stats.map(s=>s.weight) }
+      ]
+    },
+    options:{ responsive:true }
+  });
+}
+
+function loadWeek(){
+  const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const w=document.getElementById('week');
+  w.innerHTML='';
+  days.forEach(d=>{
+    const div=document.createElement('div');
+    div.className='day';
+    div.innerText=d;
+    div.onclick=()=>{
+      document.querySelectorAll('.day').forEach(el=>el.classList.remove('active'));
+      div.classList.add('active');
+      selectedDay=d;
+    };
+    w.appendChild(div);
+  });
+}
+
+render(); drawChart(); loadWeek();
+</script>
+
+</body>
+</html>
